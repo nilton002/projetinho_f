@@ -1,0 +1,77 @@
+/* Reset simples */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body, html, #root { height: 100%; font-family: Arial, Helvetica, sans-serif; }
+
+/* Geral */
+.container { width: 90%; max-width: 1100px; margin: 0 auto; }
+
+/* Página */
+.page { display: flex; flex-direction: column; min-height: 100vh; }
+
+/* Header */
+.site-header {
+  background: #f8f4f4;
+  border-bottom: 1px dashed #e0bcbc;
+  padding: 18px 0;
+}
+.site-title { text-align: center; margin-bottom: 8px; font-size: 1.4rem; }
+.main-nav ul { list-style: none; display: flex; gap: 12px; justify-content: center; }
+.main-nav a { text-decoration: none; color: #333; padding: 6px 10px; border-radius: 4px; }
+.main-nav a:hover { background: rgba(0,0,0,0.05); }
+
+/* Main area: conteúdo + aside */
+.site-main {
+  display: grid;
+  grid-template-columns: 3fr 1fr; /* artigo maior e aside menor */
+  gap: 24px;
+  flex: 1 0 auto; /* para o footer ficar no final */
+  padding: 24px 0;
+}
+
+/* Article principal */
+.content-article {
+  border: 1px dashed #e7d0d0;
+  padding: 16px;
+  background: #fff;
+}
+.article-header { margin-bottom: 12px; }
+.hero { background: #fafafa; padding: 12px; border: 1px solid #eee; margin-bottom: 16px; }
+
+/* Sections e subartigos */
+.section { border-top: 1px dashed #f0e0e0; padding-top: 12px; }
+.sub-article {
+  background: #f5f2f2;
+  border: 1px solid #e9e1e1;
+  padding: 10px;
+  margin: 10px 0;
+}
+
+/* Aside / sidebar */
+.sidebar {
+  border: 1px dashed #e7d0d0;
+  padding: 12px;
+  background: #fffaf9;
+}
+.widget { border: 1px solid #eee; padding: 10px; margin-bottom: 12px; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px dashed #e0bcbc;
+  background: #f8f4f4;
+  padding: 16px 0;
+  text-align: center;
+}
+.footer-links {
+  background: #e6e6e6;
+  padding: 8px;
+  margin-bottom: 8px;
+  display: inline-block;
+  width: 60%;
+}
+
+/* Responsividade para telas menores */
+@media (max-width: 800px) {
+  .site-main { grid-template-columns: 1fr; }
+  .main-nav ul { flex-wrap: wrap; }
+  .footer-links { width: 100%; }
+}
